@@ -1,4 +1,4 @@
-name: Build Twilight Resource Pack
+name: Build Neon Cosmos Add-on
 
 on:
   push:
@@ -16,17 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and validate resource pack
+      - name: Build and validate add-on
         run: python3 tools/build_resource_pack.py build
-      - name: Upload resource pack artifact
+      - name: Upload .mcaddon
         uses: actions/upload-artifact@v4
         with:
-          name: prizrak-twilight-v1.1-mcpack
-          path: build/prizrak-twilight-v1.1.mcpack
-      - name: Publish resource pack
+          name: prizrak-neon-cosmos-v1-mcaddon
+          path: build/prizrak-neon-cosmos-v1.mcaddon
+      - name: Publish add-on
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: twilight-v1.1
-          name: Prizrak Twilight Resource Pack v1.1
+          tag_name: neon-cosmos-v1.0
+          name: Prizrak Neon Cosmos v1.0
           prerelease: false
-          files: build/prizrak-twilight-v1.1.mcpack
+          files: build/prizrak-neon-cosmos-v1.mcaddon
