@@ -1,10 +1,11 @@
-name: Build Neon Cosmos Add-on
+name: Build Neon Cosmos Add-on for Bedrock 26.1
 
 on:
   push:
     branches: [main]
     paths:
       - 'tools/build_resource_pack.py'
+      - 'tools/build_26_1.py'
       - '.github/workflows/build-pack.yml'
   workflow_dispatch:
 
@@ -16,17 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and validate add-on
-        run: python3 tools/build_resource_pack.py build
+      - name: Build and validate Bedrock 26.1 add-on
+        run: python3 tools/build_26_1.py build
       - name: Upload .mcaddon
         uses: actions/upload-artifact@v4
         with:
-          name: prizrak-neon-cosmos-v1-mcaddon
-          path: build/prizrak-neon-cosmos-v1.mcaddon
+          name: prizrak-neon-cosmos-v26.1
+          path: build/prizrak-neon-cosmos-v26.1.mcaddon
       - name: Publish add-on
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: neon-cosmos-v1.0
-          name: Prizrak Neon Cosmos v1.0
+          tag_name: neon-cosmos-v26.1
+          name: Prizrak Neon Cosmos for Bedrock 26.1
           prerelease: false
-          files: build/prizrak-neon-cosmos-v1.mcaddon
+          files: build/prizrak-neon-cosmos-v26.1.mcaddon
