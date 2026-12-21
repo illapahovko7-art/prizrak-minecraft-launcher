@@ -85,7 +85,7 @@ def main():
         "planks_oak": "planks_oak",
     }
     for name in texture_names:
-        (texture_dir / f"{name}.png").write_bytes(png_bytes(texture(name, sum(map(ord, name)))))
+        (texture_dir / f"{name}.png").write_bytes(texture(name, sum(map(ord, name))))
 
     atlas = {name: {"textures": f"textures/blocks/{path}"} for name, path in texture_names.items()}
     (pack_root / "textures" / "terrain_texture.json").write_text(json.dumps({
