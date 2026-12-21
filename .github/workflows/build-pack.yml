@@ -1,4 +1,4 @@
-name: Build Ghost Style Resource Pack
+name: Build Twilight Resource Pack
 
 on:
   push:
@@ -16,17 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build resource pack
+      - name: Build and validate resource pack
         run: python3 tools/build_resource_pack.py build
       - name: Upload resource pack artifact
         uses: actions/upload-artifact@v4
         with:
-          name: prizrak-ghost-style-mcpack
-          path: build/prizrak-ghost-style.mcpack
+          name: prizrak-twilight-v1.1-mcpack
+          path: build/prizrak-twilight-v1.1.mcpack
       - name: Publish resource pack
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ghost-pack-v1.0
-          name: Prizrak Ghost Style Resource Pack v1.0
+          tag_name: twilight-v1.1
+          name: Prizrak Twilight Resource Pack v1.1
           prerelease: false
-          files: build/prizrak-ghost-style.mcpack
+          files: build/prizrak-twilight-v1.1.mcpack
